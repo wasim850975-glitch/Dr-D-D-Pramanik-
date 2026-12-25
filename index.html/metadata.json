@@ -1,0 +1,6 @@
+{
+  "name": "Dr. D D Pramanik — Pediatric Surgeon",
+  "description": "Official bilingual practice website of Dr. D D Pramanik (Dr. Dibyarup Dutta Pramanik), MBBS (Cal), MCh Pediatric Surgery (AIIMS, New Delhi), Assistant Professor at R. G. Kar Medical College, Kolkata.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

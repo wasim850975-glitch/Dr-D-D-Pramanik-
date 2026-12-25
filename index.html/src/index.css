@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-bn-display: "Noto Serif Bengali", "Cormorant Garamond", Georgia, serif;
+  --font-bn-sans: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-teal-deep: #0B3B3C;
+  --color-teal-hover: #082D2E;
+  --color-teal-muted: #165152;
+  --color-teal-tint: #F2F6F6;
+  --color-brass: #9F7C47;
+  --color-brass-soft: #C5A675;
+  --color-surface: #F8F9FA;
+  --color-alabaster: #FAF9F7;
+  --color-ink: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+  --color-hairline: #E2E6EA;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+    scroll-padding-top: 5rem;
+  }
+
+  .lang-bn {
+    font-family: var(--font-bn-sans);
+  }
+
+  .font-editorial {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .lang-bn .font-editorial {
+    font-family: var(--font-bn-display);
+    line-height: 1.28;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .lux-ease {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .lux-card {
+    transition:
+      transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .lux-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(197, 166, 117, 0.72);
+    box-shadow: 0 18px 42px rgba(8, 43, 54, 0.08);
+  }
+
+  .lux-gold-sweep {
+    position: relative;
+  }
+
+  .lux-gold-sweep::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #0b3b3c 0%, #c5a675 55%, #0b3b3c 100%);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .lux-gold-sweep:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .lux-card:hover {
+    transform: none;
+  }
+}
